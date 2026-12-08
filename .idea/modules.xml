@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/.idea/CursoJava.iml" filepath="$PROJECT_DIR$/.idea/CursoJava.iml" />
+      <module fileurl="file://$PROJECT_DIR$/screenmatch_serie-main/screenmatch_serie-main/screenmach.iml" filepath="$PROJECT_DIR$/screenmatch_serie-main/screenmatch_serie-main/screenmach.iml" />
+    </modules>
+  </component>
+</project>
