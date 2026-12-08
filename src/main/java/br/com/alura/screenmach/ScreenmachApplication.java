@@ -8,7 +8,10 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-@SpringBootApplication
+import java.util.ArrayList;
+import java.util.List;
+
+ @SpringBootApplication
 public class ScreenmachApplication implements CommandLineRunner {
 
 
@@ -26,9 +29,17 @@ public class ScreenmachApplication implements CommandLineRunner {
 		DadosSerie dadosSerie = conversor.obterDados(jsonSerie, DadosSerie.class);
 		System.out.println(dadosSerie);
 
-		var jsonTemporada = consumoAPI.obterDados("http://www.omdbapi.com/?t=gilmore+girls&Season=1&apikey=b3d5d83d");
-		System.out.println(jsonTemporada);
-		DadosTemporada dadosTemporada = conversor.obterDados(jsonTemporada, DadosTemporada.class);
-		System.out.println(dadosTemporada);
+        List<DadosTemporada> temporadas = new ArrayList<>();
+
+
+		for (int i = 1; i <=dadosSerie.totaltemporadas(); i++){
+
+			var jsonTemporada = consumoAPI.obterDados("http://www.omdbapi.com/?t=gilmore+girls&Season=" + i + "&apikey=b3d5d83d");
+			DadosTemporada dadosTemporada = conversor.obterDados(jsonTemporada, DadosTemporada.class);
+			temporadas.add(dadosTemporada);
+
+		}
+		temporadas.forEach(System.out::println);
 	}
+
 }

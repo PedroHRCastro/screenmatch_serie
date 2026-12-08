@@ -10,4 +10,4 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 public record DadosSerie(@JsonAlias("Title") String titulo,
                          @JsonAlias("totalSeasons") Integer totaltemporadas,
                          @JsonAlias("imdbRating") String avaliacao){
-}
+}   
