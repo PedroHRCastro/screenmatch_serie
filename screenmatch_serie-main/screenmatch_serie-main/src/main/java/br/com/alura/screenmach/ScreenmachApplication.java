@@ -1,5 +1,6 @@
- package java.br.com.alura.screenmach;
+ package br.com.alura.screenmach;
 
+import br.com.alura.screenmach.model.DadosEpisodios;
 import br.com.alura.screenmach.model.DadosSerie;
 import br.com.alura.screenmach.service.ConsumoAPI;
 import br.com.alura.screenmach.service.ConverteDados;
@@ -24,5 +25,9 @@ public class ScreenmachApplication implements CommandLineRunner {
 		ConverteDados conversor = new ConverteDados();
 		DadosSerie dados = conversor.obterDados(json, DadosSerie.class);
 		System.out.println(dados);
+
+		json = consumoAPI.obterDados("http://www.omdbapi.com/?t=gilmore+girls&Season=1&episode=2&apikey=b3d5d83d");
+		DadosEpisodios dadosEpisodios = conversor.obterDados(json, DadosEpisodios.class);
+		System.out.println(dadosEpisodios);
 	}
 }

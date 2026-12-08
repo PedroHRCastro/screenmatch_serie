@@ -1,7 +1,9 @@
-package java.br.com.alura.screenmach.model;
+package br.com.alura.screenmach.model;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record DadosEpisodios(@JsonAlias ("Title") String titulo,
                              @JsonAlias ("Episode")Integer numeroEp,
                              @JsonAlias ("imdbRating")String avaliacao,
